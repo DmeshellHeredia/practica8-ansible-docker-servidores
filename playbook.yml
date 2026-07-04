@@ -1,0 +1,43 @@
+---
+# Práctica 8: Automatización de tareas en los 5 servidores Ubuntu.
+# El playbook es idempotente: se puede ejecutar varias veces sin duplicar nada.
+- name: Configurar los 5 servidores Ubuntu
+  hosts: servidores
+  become: true
+
+  tasks:
+    - name: Actualizar la cache de APT y los paquetes del sistema
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: dist
+        cache_valid_time: 3600
+
+    - name: Crear el usuario 'itla'
+      ansible.builtin.user:
+        name: itla
+        shell: /bin/bash
+        state: present
+
+    - name: Crear la carpeta 'app'
+      ansible.builtin.file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: "0755"
+
+    - name: Crear el archivo 'hola.txt' dentro de 'app'
+      ansible.builtin.copy:
+        content: "Hola desde Ansible - Practica 8\n"
+        dest: /home/itla/app/hola.txt
+        owner: itla
+        group: itla
+        mode: "0644"
+
+    - name: Instalar cowsay y htop
+      ansible.builtin.apt:
+        name:
+          - cowsay
+          - htop
+        state: present
+        update_cache: true

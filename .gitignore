@@ -1,0 +1,23 @@
+# Archivos temporales y de sistema
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Cache y archivos de Ansible
+*.retry
+.ansible/
+*.pyc
+__pycache__/
+
+# Claves SSH generadas localmente (no versionar)
+id_rsa
+id_rsa.pub
+*.pem
+known_hosts
+
+# Editores
+.vscode/
+.idea/

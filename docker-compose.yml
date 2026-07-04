@@ -1,0 +1,49 @@
+services:
+  servidor1:
+    build: .
+    image: practica8-ubuntu-ssh
+    container_name: servidor1
+    ports:
+      - "2201:22"
+    networks:
+      - red_ansible
+
+  servidor2:
+    build: .
+    image: practica8-ubuntu-ssh
+    container_name: servidor2
+    ports:
+      - "2202:22"
+    networks:
+      - red_ansible
+
+  servidor3:
+    build: .
+    image: practica8-ubuntu-ssh
+    container_name: servidor3
+    ports:
+      - "2203:22"
+    networks:
+      - red_ansible
+
+  servidor4:
+    build: .
+    image: practica8-ubuntu-ssh
+    container_name: servidor4
+    ports:
+      - "2204:22"
+    networks:
+      - red_ansible
+
+  servidor5:
+    build: .
+    image: practica8-ubuntu-ssh
+    container_name: servidor5
+    ports:
+      - "2205:22"
+    networks:
+      - red_ansible
+
+networks:
+  red_ansible:
+    driver: bridge
